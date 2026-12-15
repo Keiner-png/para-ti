@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Permite tildes y emojis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Se adapta al celular -->
+    <title>Para ti 🌷</title>
+    <!-- Nombre de la pestaña -->
+
+    <style>
+      /* ===== COLORES ===== */
+      :root {
+        --fondo: #fff0f5;
+        --rosado: #f48fb1;
+        --rojo: #d6455d;
+        --morado: #9b72b0;
+        --texto: #4a2c3d;
+      }
+
+      /* ===== DISEÑO GENERAL ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: Georgia, serif;
+        text-align: center;
+      }
+
+      .pantalla {
+        /* Todas las pantallas empiezan ocultas */
+        display: none;
+        min-height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+      }
+      .pantalla.activa {
+        display: flex;
+      } /* Solo se ve la "activa" */
+
+      /* ===== CSS FASE 2 (pegar debajo) ===== */
+      body {
+        background: linear-gradient(160deg, #fff0f5, #f8bbd0, #f3e5f5);
+        min-height: 100vh;
+      }
+
+      /* Capa de tulipanes: detrás de todo y no estorba los toques */
+      #lluvia {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .tulipan {
+        position: absolute;
+        top: -70px;
+        opacity: 0.8;
+        animation: caer linear infinite;
+      }
+      @keyframes caer {
+        /* Caen balanceándose */
+        0% {
+          transform: translate(0, 0) rotate(-20deg);
+        }
+        50% {
+          transform: translate(30px, 60vh) rotate(20deg);
+        }
+        100% {
+          transform: translate(0, 120vh) rotate(-20deg);
+        }
+      }
+      .pantalla {
+        position: relative;
+        z-index: 1;
+      } /* Contenido por encima */
+
+      /* Título y botones */
+      h1 {
+        font-size: 4rem;
+        font-style: italic;
+        font-weight: normal;
+        margin-bottom: 30px;
+      }
+      .boton {
+        background: var(--rojo);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 16px 34px;
+        font-size: 1.1rem;
+        font-family: inherit;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(214, 69, 93, 0.35);
+      }
+      #btnMusica {
+        /* Esquina superior derecha */
+        display: none;
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 5;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        background: white;
+      }
+
+      /* ===== CSS FASE 3 (pegar debajo) ===== */
+      h2 {
+        font-weight: normal;
+        margin: 20px 0;
+      }
+      #fecha {
+        font-size: 1.3rem;
+        text-align: center;
+        padding: 12px;
+        width: 220px;
+        border: 2px solid var(--rosado);
+        border-radius: 30px;
+        margin-bottom: 18px;
+      }
+      #mensaje {
+        margin-top: 16px;
+        min-height: 48px;
+        color: var(--rojo);
+      }
+      #arco {
+        transition: transform 0.6s;
+        transform-origin: 72px 55px;
+      }
+      .abierto #arco {
+        transform: translateY(-10px) rotate(30deg);
+      } /* Se abre */
+      .temblar {
+        animation: temblar 0.4s;
+      } /* Fecha incorrecta */
+      @keyframes temblar {
+        25% {
+          transform: translateX(-10px);
+        }
+        75% {
+          transform: translateX(10px);
+        }
+      }
+
+      /* ===== CSS FASE 4 (pegar debajo) ===== */
+      /* ===== CSS FASE 4 (pegar debajo) ===== */
+      #papel {
+        /* Hoja de pergamino */
+        position: relative;
+        margin: 20px 0;
+        padding: 36px 24px;
+        max-width: 600px;
+        width: 100%;
+        text-align: left;
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #4e3424;
+        background: linear-gradient(
+          90deg,
+          #e9d2a0,
+          #f8ecc9 15%,
+          #fbf1d3 50%,
+          #f8ecc9 85%,
+          #e9d2a0
+        );
+        box-shadow:
+          inset 0 0 45px rgba(139, 90, 43, 0.45),
+          0 12px 30px rgba(90, 50, 30, 0.25);
+      }
+      #papel::before,
+      #papel::after {
+        /* Rollos de arriba y abajo */
+        content: "";
+        position: absolute;
+        left: -10px;
+        right: -10px;
+        height: 24px;
+        border-radius: 12px;
+        background: linear-gradient(#f6e6bd, #d4b176 70%, #a9804a);
+        box-shadow: 0 4px 8px rgba(90, 50, 30, 0.3);
+      }
+      #papel::before {
+        top: -12px;
+      }
+      #papel::after {
+        bottom: -12px;
+      }
+      #textoCarta {
+        white-space: pre-wrap;
+      } /* Respeta los párrafos */
+      #textoCarta span {
+        animation: aparecer 0.6s ease;
+      } /* Cada palabra aparece suave */
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+        }
+      }
+      #cursor {
+        color: var(--rojo);
+        animation: parpadeo 0.8s infinite;
+      }
+      @keyframes parpadeo {
+        50% {
+          opacity: 0;
+        }
+      }
+      /* ===== CSS FASE 5 (pegar debajo) ===== */
+      #final {
+        margin-top: 30px;
+        min-height: 130px;
+      }
+      #btnAmo {
+        animation: latir 1.2s infinite;
+      } /* El botón late como corazón */
+      @keyframes latir {
+        50% {
+          transform: scale(1.1);
+        }
+      }
+      #respuesta {
+        margin-top: 20px;
+        font-size: 1.6rem;
+        font-style: italic;
+        color: var(--rojo);
+      }
+      .confeti {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+        font-size: 1.6rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Contenedor de los tulipanes que caen (se ve en todas las pantallas) -->
+    <div id="lluvia"></div>
+
+    <!-- ===== PANTALLA 1: INICIO (Fase 2) ===== -->
+    <section id="inicio" class="pantalla activa">
+      <h1>Para ti</h1>
+      <!-- Título -->
+      <button id="btnAbrir" class="boton">Abrir mi regalo</button>
+      <!-- Botón principal -->
+    </section>
+
+    <!-- Botón para silenciar la música (oculto al principio) -->
+    <button id="btnMusica">🔊</button>
+
+    <!-- ===== PANTALLA 2: CANDADO (Fase 3) ===== -->
+    <section id="candado" class="pantalla">
+      <!-- Dibujo del candado -->
+      <svg id="dibujoCandado" viewBox="0 0 100 120" width="120">
+        <path
+          id="arco"
+          d="M28 55V35a22 22 0 0 1 44 0v20"
+          fill="none"
+          stroke="#9b72b0"
+          stroke-width="10"
+        />
+        <rect x="15" y="52" width="70" height="60" rx="14" fill="#f48fb1" />
+        <circle cx="50" cy="78" r="8" fill="white" />
+        <rect x="46" y="80" width="8" height="16" fill="white" />
+      </svg>
+      <h2>Escribe tu fecha de nacimiento</h2>
+      <input
+        id="fecha"
+        type="text"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="DD/MM/AAAA"
+        autocomplete="off"
+      />
+      <button id="btnCandado" class="boton">Desbloquear</button>
+      <p id="mensaje"></p>
+      <!-- Aquí sale la pista si falla -->
+    </section>
+
+    <!-- ===== PANTALLA 3: CARTA Y FINAL (Fases 4 y 5) ===== -->
+    <section id="carta" class="pantalla">
+      <div id="papel">
+        <!-- La hoja de la carta -->
+        <span id="textoCarta"></span><span id="cursor">|</span>
+      </div>
+      <div id="final"></div>
+      <!-- Aquí irá el botón final (Fase 5) -->
+    </section>
+
+    <!-- Música de fondo -->
+    <audio id="musica" src="musica.mp3" loop></audio>
+
+    <script>
+      // ===== CAMBIAR DE PANTALLA =====
+      function mostrarPantalla(id) {
+        // Oculta todas
+        document
+          .querySelectorAll(".pantalla")
+          .forEach((p) => p.classList.remove("activa"));
+        // Muestra la que pedimos
+        document.getElementById(id).classList.add("activa");
+      }
+
+      // ===== JS FASE 2 (pegar debajo) =====
+      // --- Tulipanes: el rosado se repite para que predomine ---
+      const colores = [
+        "#f48fb1",
+        "#f48fb1",
+        "#f06292",
+        "#f48fb1",
+        "#d6455d",
+        "#9b72b0",
+      ];
+
+      for (let i = 0; i < 25; i++) {
+        // 25 = cantidad de tulipanes
+        const t = document.createElement("div");
+        const color = colores[i % colores.length];
+        const ancho = 22 + Math.random() * 22; // Tamaños variados
+        t.className = "tulipan";
+        t.style.left = Math.random() * 95 + "%";
+        t.style.animationDuration = 7 + Math.random() * 8 + "s";
+        t.style.animationDelay = -Math.random() * 15 + "s"; // Ya hay flores al abrir
+        // Dibujo del tulipán: tallo, hoja y flor
+        t.innerHTML = `<svg viewBox="0 0 40 60" width="${ancho}">
+        <path d="M20 32V58" stroke="#7a9e7e" stroke-width="3"/>
+        <path d="M20 53Q6 50 8 37Q19 41 20 53" fill="#7a9e7e"/>
+        <path d="M7 5L14 13L20 3L26 13L33 5Q38 34 20 34Q2 34 7 5Z" fill="${color}"/>
+      </svg>`;
+        document.getElementById("lluvia").appendChild(t);
+      }
+
+      // --- Botón "Abrir mi regalo": inicia la música y pasa al candado ---
+      const musica = document.getElementById("musica");
+      const btnMusica = document.getElementById("btnMusica");
+
+      document.getElementById("btnAbrir").onclick = () => {
+        musica.play().catch(() => {}); // Si no hay canción, no falla
+        btnMusica.style.display = "block";
+        mostrarPantalla("candado");
+      };
+
+      // --- Silenciar o activar la música ---
+      btnMusica.onclick = () => {
+        musica.muted = !musica.muted;
+        btnMusica.textContent = musica.muted ? "🔇" : "🔊";
+      };
+
+      // ===== JS FASE 3 (pegar debajo) =====
+      const FECHA_CORRECTA = "15/12/2005"; // <- Aquí se cambia la fecha
+      const campo = document.getElementById("fecha");
+      const candadoSvg = document.getElementById("dibujoCandado");
+      const btnCandado = document.getElementById("btnCandado");
+
+      // --- Pone las "/" automáticamente mientras escribe ---
+      campo.oninput = () => {
+        const n = campo.value.replace(/\D/g, "").slice(0, 8); // Solo números
+        campo.value = [n.slice(0, 2), n.slice(2, 4), n.slice(4)]
+          .filter(Boolean)
+          .join("/");
+      };
+
+      // --- Sonido de desbloqueo (lo crea el navegador, sin archivo) ---
+      function sonidoDesbloqueo() {
+        const audio = new (window.AudioContext || window.webkitAudioContext)();
+        [500, 750, 1100].forEach((tono, i) => {
+          // Tres notas subiendo
+          const nota = audio.createOscillator();
+          const volumen = audio.createGain();
+          const inicio = audio.currentTime + i * 0.12;
+          nota.frequency.value = tono;
+          volumen.gain.setValueAtTime(0.3, inicio);
+          volumen.gain.exponentialRampToValueAtTime(0.01, inicio + 0.2);
+          nota.connect(volumen).connect(audio.destination);
+          nota.start(inicio);
+          nota.stop(inicio + 0.2);
+        });
+      }
+
+      // --- Revisa la fecha ---
+      btnCandado.onclick = () => {
+        const mensaje = document.getElementById("mensaje");
+        if (campo.value === FECHA_CORRECTA) {
+          btnCandado.disabled = true; // Evita doble toque
+          mensaje.textContent = "¡Sí eres tú! 💗";
+          candadoSvg.classList.add("abierto");
+          sonidoDesbloqueo();
+          setTimeout(() => {
+            // Espera y pasa a la carta
+            mostrarPantalla("carta");
+            if (typeof iniciarCarta === "function") iniciarCarta(); // Fase 4
+          }, 1500);
+        } else {
+          mensaje.textContent =
+            "Esa no es, intenta de nuevo 🌷 Pista: es tu cumpleaños";
+          candadoSvg.classList.remove("temblar");
+          void candadoSvg.offsetWidth; // Reinicia la animación
+          candadoSvg.classList.add("temblar");
+        }
+      };
+
+      // ===== JS FASE 4 (pegar debajo) =====
+      // ===== TEXTO DE LA CARTA (editar solo entre las comillas invertidas) =====
+      const TEXTO_CARTA = `Hola mi pollito hermoso, ya cumples 21 añitos y en este día tan especial para ti vengo lleno de alegria a desearte un feliz cumpleaños y te lo puedo decir con el honor de ya haber estado contigo un año y 10 días desde aquella noche hermosa en la que dijiste que aceptabas ser mi novia.
+
+Doy gracias a papito Dios y a la virgencita María por un año más de vida para ti y por haberme permitido compartirlo a tu ladito, un año en el que hubo ciertos instantes tristes, ciertos disgustos y unos cuantos momentos amargos, pero que tuvieron que estar allí para dejarnos una enseñanza y permitirnos aprender de ellos y seguir creciendo día a día. Pero además de esos instantes, fueron muchos más nuestros momentos felices, alegres y todos aquellos en los que nos reímos y disfrutamos juntos.
+
+Quiero recordarte lo importante que has sido para mí desde el primer momento en que te conocí. Mi mejor amiga, mi confidente, mi compañera, mi novia, mi mujer, mi hogar, mi mundo, mi todo; gracias por ser mi calma, en medio de tanto caos, mi más hermosa sonrisa en los días grises y el más puro amor que me llena todito el corazón.
+
+Espero que disfrutes este día como nunca, que la pases muy bien y que te sientas muy querida por todas aquellas personas especiales en tu vida.
+
+Eres mi persona favorita en el mundo y te amo por quien eres y por como eres.
+Muchos beshitoss mi niña preciosa, te amo un universoooo y más que eso.`;
+
+      // ===== EFECTO PALABRA POR PALABRA =====
+      function iniciarCarta() {
+        const destino = document.getElementById("textoCarta");
+        const cursor = document.getElementById("cursor");
+        const palabras = TEXTO_CARTA.split(/(\s+)/); // Separa sin perder los párrafos
+        let i = 0;
+
+        function escribir() {
+          if (i >= palabras.length) {
+            // Terminó la carta
+            cursor.style.display = "none";
+            if (typeof mostrarFinal === "function") mostrarFinal(); // Fase 5
+            return;
+          }
+          const palabra = palabras[i++];
+          const trozo = document.createElement("span"); // Caja para cada palabra
+          trozo.textContent = palabra;
+          destino.appendChild(trozo);
+          cursor.scrollIntoView({ block: "nearest" }); // La pantalla baja sola
+          // Los espacios pasan rápido; las palabras, más despacio
+          setTimeout(escribir, palabra.trim() ? 350 : 10); // 350 = velocidad
+        }
+        escribir();
+      }
+
+      // ===== JS FASE 5 (pegar debajo) =====
+      // --- Aparece el botón cuando termina la carta ---
+      function mostrarFinal() {
+        const final = document.getElementById("final");
+        final.innerHTML = `<button id="btnAmo" class="boton">Te amo 💗</button>
+                         <p id="respuesta"></p>`;
+        document.getElementById("btnAmo").onclick = () => {
+          document.getElementById("respuesta").textContent =
+            "Feliz cumpleaños 21, mi niña preciosa 🌷";
+          lanzarConfeti();
+        };
+        final.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+
+      // --- Explosión de tulipanes y corazones ---
+      function lanzarConfeti() {
+        const flores = document.querySelectorAll("#lluvia svg"); // Reutiliza los tulipanes
+        for (let i = 0; i < 80; i++) {
+          // 80 = cantidad de piezas
+          const pieza = document.createElement("div");
+          pieza.className = "confeti";
+          if (i % 3 === 0)
+            pieza.textContent = "💗"; // 1 de cada 3 es corazón
+          else pieza.appendChild(flores[i % flores.length].cloneNode(true));
+          pieza.style.left = "50%"; // Sale desde el centro
+          pieza.style.top = "60%";
+          document.body.appendChild(pieza);
+
+          const x = (Math.random() - 0.5) * window.innerWidth; // Destino horizontal
+          const y = -Math.random() * window.innerHeight * 0.6; // Qué tanto sube
+          pieza.animate(
+            [
+              { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translate(${x}px, ${y}px) rotate(360deg)`,
+                opacity: 1,
+                offset: 0.4,
+              },
+              {
+                transform: `translate(${x}px, ${window.innerHeight}px) rotate(720deg)`,
+                opacity: 0,
+              },
+            ],
+            { duration: 2500 + Math.random() * 1500, easing: "ease-out" },
+          ).onfinish = () => pieza.remove(); // Se borra al terminar
+        }
+      }
+    </script>
+  </body>
+</html>
